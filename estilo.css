@@ -41,6 +41,8 @@ h1{font-size:clamp(2.5rem,5vw,4.25rem);line-height:1.08;letter-spacing:-.035em;f
 
 /* áreas */
 .area,.marcas,.testemunhos{padding:clamp(72px,9vw,124px) 0}
+/* As ligações do menu param no título, logo abaixo do topo, e não no início do espaço da secção */
+#solucoes,.area{scroll-margin-top:calc(4px - clamp(72px,9vw,124px))}
 .area-empresas{background:var(--claro)}
 .titulo{color:var(--verde-titulo);font-size:clamp(2rem,3.6vw,3rem);line-height:1.1;letter-spacing:-.03em;text-align:center}
 .subtitulo{color:var(--azul);font-weight:600;font-size:clamp(1.125rem,2vw,1.55rem);line-height:1.3;text-align:center;margin-top:8px;text-wrap:balance}
@@ -55,7 +57,7 @@ h1{font-size:clamp(2.5rem,5vw,4.25rem);line-height:1.08;letter-spacing:-.035em;f
 .cartao a:hover .seta{background:var(--verde-texto)}
 
 /* marcas */
-.marcas{padding-top:clamp(72px,8vw,110px)}
+.marcas{padding-top:clamp(72px,8vw,110px);scroll-margin-top:calc(4px - clamp(72px,8vw,110px))}
 .area-horeca{padding-bottom:0}
 .carrossel{position:relative;margin-top:48px}
 .carrossel ul{position:relative;display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 6px 42px;scrollbar-width:none}
