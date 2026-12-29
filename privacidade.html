@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacidade. Ana Catarina, distribuidora Filtrarte</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="imagens/simbolo-preto.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div id="falta" role="note" hidden>Rascunho em revisão.</div>
+<section class="texto"><div class="dentro">
+  <p style="margin:0 0 2rem"><a href="index.html">Voltar à página principal</a></p>
+  <h1>Como trato os seus dados</h1>
+  <h2>Quem responde por eles</h2>
+  <p id="quem">Ana Catarina, distribuidora Filtrarte.</p>
+  <h2>Que dados peço e para quê</h2>
+  <p>Nome, telefone e concelho, e o número de garrafões, se tiver usado a calculadora. Servem só para responder ao seu pedido e marcar a visita. O fundamento é o seu consentimento.</p>
+  <p>Se escolher receber uma dica por mês, uso também o seu telefone para isso, até me dizer que não quer mais. Não é preciso aceitar as dicas para pedir o teste.</p>
+  <p>Não peço dados de saúde. Por favor, não os escreva na mensagem.</p>
+  <h2>O que o site guarda</h2>
+  <p>Nada do que escreve. O site prepara uma mensagem e abre-a no WhatsApp ou no seu e-mail. Só a recebo se a enviar. O site não usa cookies nem mede visitas.</p>
+  <p>O WhatsApp é um serviço da Meta, com regras próprias sobre os dados de quem o usa.</p>
+  <h2>Durante quanto tempo</h2>
+  <p>Se não marcarmos visita, apago o pedido ao fim de 6 meses. Se marcarmos ou comprar, guardo o que for preciso para o acompanhar e para cumprir a lei.</p>
+  <h2>A quem passo os dados</h2>
+  <p>A ninguém, só com o pedido do teste. Se decidir comprar, a Filtrarte recebe os dados necessários para o contrato, a instalação e a assistência. Digo-lhe antes.</p>
+  <h2>Os seus direitos</h2>
+  <p>Pode pedir para ver, corrigir ou apagar os seus dados, limitar o uso, recebê-los noutro formato e retirar o consentimento, quando quiser. Basta uma mensagem<span id="contacto"></span>. Também pode apresentar queixa à <a href="https://www.cnpd.pt/" rel="noopener">Comissão Nacional de Proteção de Dados</a>.</p>
+</div></section>
+<script src="config.js"></script>
+<script>
+const S = window.SITE || {};
+document.querySelector('#falta').hidden = !!S.publicado;
+if (S.nomeCompleto) document.querySelector('#quem').textContent = `${S.nomeCompleto}, distribuidora Filtrarte${S.nif ? ', NIF ' + S.nif : ''}${S.morada ? ', ' + S.morada : ''}.`;
+if (S.email) document.querySelector('#contacto').textContent = ' para ' + S.email;
+</script>
+</body>
+</html>
