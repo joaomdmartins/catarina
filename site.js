@@ -1,6 +1,5 @@
 const $ = s => document.querySelector(s);
 const S = window.SITE || {};
-const euros = v => Math.round(v).toLocaleString('pt-PT', {useGrouping: v >= 10000}) + ' €';
 
 // O que falta para publicar, à vista enquanto «publicado» for false em config.js
 if (!S.publicado) {
@@ -12,46 +11,59 @@ if (!S.publicado) {
 if (S.nomeCompleto) $('[data-se=identificacao]').textContent = ` ${S.nomeCompleto}${S.nif ? ', NIF ' + S.nif : ''}${S.morada ? ', ' + S.morada : ''}.`;
 if (S.email) { const li = $('[data-se=email]'), a = document.createElement('a'); a.href = 'mailto:' + S.email; a.textContent = S.email; li.append(a); li.hidden = false; }
 
-// Calculadora. 6 litros por garrafão, 52 semanas. Torneira: 0,77 € por 1460 litros (DECO PROteste, março de 2024).
-const semana = $('#semana'), preco = $('#preco'), estreito = matchMedia('(max-width:47.99rem)');
-let mexeu = false;
-const limite = v => Math.min(14, Math.max(1, Math.round(v) || 1));
-function campo(n) {
-  // cada coluna é uma semana; no telemóvel o ano parte-se em dois semestres
-  const col = estreito.matches ? 26 : 52, L = 20, A = 26, partes = 52 / col, espaco = 14, alt = n * A;
-  const faixa = i => `<rect y="${i * (alt + espaco)}" width="${col * L}" height="${alt}" fill="url(#g${i})"/>` + (i ? '' : `<rect width="${L}" height="${alt}" fill="url(#s)"/>`);
-  const molde = (id, cor, y) => `<pattern id="${id}" width="${L}" height="${A}" y="${y}" patternUnits="userSpaceOnUse">${cor == 'var(--sinal)' ? `<path d="M0 0h${L}v${A}H0Z" fill="var(--fundo)"/>` : ''}<path transform="translate(2.200 1)" d="M4.600 0h6.200v3.200l3.600 2.600q1.200 1 1.200 2.600V21a2.600 2.600 0 0 1-2.600 2.600H2.600A2.600 2.600 0 0 1 0 21V8.400Q0 6.800 1.200 5.800L4.600 3.200Z" fill="${cor}"/></pattern>`;
-  $('#campo').innerHTML = `<svg viewBox="0 0 ${col * L} ${partes * alt + (partes - 1) * espaco}"><defs>${molde('g0', 'var(--garrafa)', 0)}${molde('g1', 'var(--garrafa)', alt + espaco)}${molde('s', 'var(--sinal)', 0)}</defs>${Array.from({length: partes}, (_, i) => faixa(i)).join('')}</svg>`;
+// Calculadora por peso. DGE: 35 ml por quilo e por dia até aos 50 anos, 30 ml a partir dos 51 (bebidas e alimentos).
+// A beber: 62% (tabela da DGE) a 80% (EFSA) desse total, em copos de 200 ml, nunca abaixo de 8 copos (SNS 24: 1,5 litros).
+// O total nunca desce de 2,0 litros, a referência europeia para mulheres (EFSA), para não ficar abaixo do que se diz para beber.
+// O peso e a idade ficam só no ecrã: não se guardam nem seguem na mensagem.
+const peso = $('#peso'), regua = $('#regua'), MIN = 45, MAX = 110, PARTE = [.62, .8], COPO = 200, MINIMO = 8, BASE = 2000;
+const litros = ml => (Math.round(ml / 100) / 10).toFixed(1).replace('.', ',') + ' L';
+const total = (kg, q) => Math.max(BASE, kg * q);
+const porQuilo = () => +$('[name=idade]:checked').value;
+const alvo = (kg, q) => { const [a, b] = PARTE.map(p => Math.max(MINIMO, Math.round(kg * q * p / COPO))); return {a, b}; };
+let meta = {a: 8, b: 10}, bebidos = 0;
+const copo = i => `<svg viewBox="0 0 60 74" aria-hidden="true"><defs><clipPath id="c${i}"><path d="M5 3l6 64q.4 4 4 4h30q3.600 0 4-4l6-64Z"/></clipPath></defs><g clip-path="url(#c${i})"><path class="cheio" d="M0 14h60v60H0Z" fill="#bfe2f2"/></g><path d="M5 3l6 64q.4 4 4 4h30q3.600 0 4-4l6-64" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"/></svg>`;
+function dizer() {
+  const l = (bebidos * COPO / 1000).toFixed(1).replace('.', ','), q = `${bebidos} ${bebidos == 1 ? 'copo' : 'copos'}, ${l} litros.`, f = meta.a - bebidos;
+  $('#dito').textContent = !bebidos ? 'Toque nos copos que já bebeu.' : f > 0 ? `${q} ${f == 1 ? 'Falta 1' : 'Faltam ' + f} para os ${meta.a}.` : `${q} Já chegou ao que o seu corpo precisa num dia normal.`;
+}
+function pintar() { document.querySelectorAll('#copos button').forEach((c, j) => c.setAttribute('aria-pressed', j < bebidos)); dizer(); }
+function copos() {
+  if ($('#copos').childElementCount != meta.b) {
+    $('#copos').innerHTML = Array.from({length: meta.b}, (_, i) => `<button type="button" aria-label="Copo ${i + 1}">${copo(i + 1)}</button>`).join('');
+    $('#copos').style.setProperty('--n', meta.b);
+    bebidos = Math.min(bebidos, meta.b);
+    document.querySelectorAll('#copos button').forEach((b, i) => b.onclick = () => { bebidos = bebidos == i + 1 ? i : i + 1; pintar(); });
+  }
+  pintar();
 }
 function contas() {
-  const n = limite(+semana.value), ano = n * 52, litros = ano * 6;
-  const p = parseFloat(preco.value.replace(',', '.')), certo = p > 0 && p < 20;
-  preco.setAttribute('aria-invalid', !certo);
-  const g = certo ? euros(ano * p) : '…', t = litros * .77 / 1460;
-  $('#r-ano').textContent = ano; $('#r-kg').textContent = litros + ' kg';
-  $('#r-euro').textContent = $('#l-garrafoes').textContent = g;
-  $('#l-torneira').textContent = t < 1 ? 'menos de 1 €' : 'cerca de ' + euros(t);
-  $('#menos').disabled = n <= 1; $('#mais').disabled = n >= 14;
-  campo(n); mensagem();
+  const kg = Math.round(+peso.value), q = porQuilo();
+  if (!(kg >= MIN && kg <= MAX)) return false;
+  regua.value = kg; meta = alvo(kg, q);
+  $('#e-peso').textContent = ''; peso.removeAttribute('aria-invalid');
+  $('#r-litros').textContent = litros(total(kg, q));
+  $('#r-copos').textContent = meta.a == meta.b ? `${meta.a} copos` : `${meta.a} a ${meta.b} copos`;
+  $('#r-dez').textContent = `Acima dos 2 litros, cada 10 kg pedem cerca de ${q * 10} ml a mais por dia.`;
+  const perto = Math.min(100, Math.max(50, Math.round(kg / 10) * 10));
+  $('#barras').innerHTML = [50, 60, 70, 80, 90, 100].map(p => `<li${p == perto ? ' class="seu"' : ''}><b>${litros(total(p, q))}</b><i style="height:calc((100% - 5rem) * ${total(p, q) / 3500})"></i><span>${p} kg</span></li>`).join('');
+  copos();
+  return true;
 }
-const passo = d => { semana.value = limite(+semana.value + d); mexeu = true; contas(); };
-$('#menos').onclick = () => passo(-1); $('#mais').onclick = () => passo(1);
-semana.oninput = () => { if (semana.value) { mexeu = true; contas(); } };
-semana.onchange = () => { semana.value = limite(+semana.value); contas(); };
-preco.oninput = contas;
-estreito.onchange = contas;
+regua.oninput = () => { peso.value = regua.value; contas(); };
+peso.oninput = contas;
+peso.onchange = () => { if (!contas()) { peso.setAttribute('aria-invalid', true); $('#e-peso').textContent = `Esta conta serve para adultos entre ${MIN} e ${MAX} kg. Fora disso, pergunte ao seu médico.`; $('#r-litros').textContent = '…'; $('#r-copos').textContent = 'pergunte ao seu médico'; } };
+document.querySelectorAll('[name=idade]').forEach(r => r.onchange = contas);
 
-// Copos
-const copo = i => `<svg viewBox="0 0 60 74" aria-hidden="true"><defs><clipPath id="c${i}"><path d="M5 3l6 64q.4 4 4 4h30q3.600 0 4-4l6-64Z"/></clipPath></defs><g clip-path="url(#c${i})"><path d="M0 0h60v74H0Z" fill="#fff"/><path class="cheio" d="M0 14h60v60H0Z" fill="${i <= 8 ? 'var(--agua)' : 'var(--garrafa)'}"/></g><path d="M5 3l6 64q.4 4 4 4h30q3.600 0 4-4l6-64" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"/></svg>`;
-$('#copos').innerHTML = Array.from({length: 10}, (_, i) => `<button type="button" aria-pressed="false" aria-label="Copo ${i + 1}">${copo(i + 1)}</button>`).join('');
-const copos = [...document.querySelectorAll('#copos button')];
-let bebidos = 0;
-copos.forEach((b, i) => b.onclick = () => {
-  bebidos = bebidos == i + 1 ? i : i + 1;
-  copos.forEach((c, j) => c.setAttribute('aria-pressed', j < bebidos));
-  const l = (bebidos * .2).toFixed(1).replace('.', ','), q = `${bebidos} ${bebidos == 1 ? 'copo' : 'copos'}, cerca de ${l} litros.`;
-  $('#dito').textContent = !bebidos ? 'Toque nos copos que já bebeu.' : bebidos < 8 ? `${q} ${bebidos == 7 ? 'Falta 1' : 'Faltam ' + (8 - bebidos)} para os 8.` : `${q} Está dentro do que, em geral, se recomenda.`;
-});
+// O que atrapalha: cada resposta dá uma ajuda verdadeira e leva ao teste. O motivo segue na mensagem, à vista de quem a envia.
+const MOTIVOS = [
+  ['Não gosto do sabor', 'não gosto do sabor da água.', 'O cloro desinfeta a água e pode notar-se no sabor. Para já, guarde um jarro no frigorífico: o sabor passa. Na visita, meço o cloro e prova água filtrada ao lado da sua, sem saber qual é qual.'],
+  ['Esqueço-me de beber', 'esqueço-me de beber água.', 'Comece por três momentos: ao acordar, às refeições e ao chegar a casa, com um jarro sempre à vista. Na visita, vemos se a água da sua torneira lhe sabe bem e escolhe um hábito para começar.'],
+  ['Dependo dos garrafões', 'dependo dos garrafões.', 'Pesam e acabam. A torneira está sempre à mão. Na visita, prova a sua água ao lado de água filtrada e vê de qual gosta mais.'],
+  ['Não sei que água tenho', 'não sei que água tenho em casa.', 'Na visita, meço o cloro e o calcário da sua torneira e explico os números. Se a água é de furo ou poço, peça antes a análise a um laboratório acreditado.']
+];
+let motivo = '';
+$('#motivos').insertAdjacentHTML('beforeend', MOTIVOS.map((m, i) => `<label><input type="radio" name="motivo" value="${i}"><span>${m[0]}</span></label>`).join(''));
+$('#motivos').onchange = e => { const m = MOTIVOS[e.target.value]; motivo = m[1]; $('#r-motivo').textContent = m[2]; $('#resposta').hidden = false; mensagem(); };
 
 // Pedido: nada é guardado no site. A mensagem abre no WhatsApp (ou no e-mail) e só segue quando a pessoa a envia.
 const zona = ['Alenquer', 'Amadora', 'Arruda dos Vinhos', 'Azambuja', 'Cadaval', 'Cascais', 'Lisboa', 'Loures', 'Lourinhã', 'Mafra', 'Odivelas', 'Oeiras', 'Sintra', 'Sobral de Monte Agraço', 'Torres Vedras', 'Vila Franca de Xira'];
@@ -59,10 +71,8 @@ $('#concelho').append(...zona.map(c => new Option(c, c)));
 const v = id => $('#' + id).value.trim().replace(/\s+/g, ' ');
 const fone = () => v('telefone').replace(/[\s.-]/g, '').replace(/^(\+|00)351/, '');
 function mensagem() {
-  const n = limite(+semana.value);
   const t = ['Olá, Ana Catarina. Gostava de marcar o teste à água em minha casa.', 'Nome: ' + v('nome'), 'Telefone: ' + v('telefone'), 'Concelho: ' + v('concelho')];
-  if (mexeu) t.push(`Compramos ${n} ${n == 1 ? 'garrafão' : 'garrafões'} por semana.`);
-  if ($('#dicas').checked) t.push('Quero receber uma dica por mês sobre hábitos de água.');
+  if (motivo) t.push('Motivo: ' + motivo);
   return $('#mensagem').textContent = t.join('\n');
 }
 const regras = {
@@ -74,7 +84,9 @@ const regras = {
 const ver = id => { const e = regras[id](); $('#e-' + id).textContent = e; $('#' + id).setAttribute('aria-invalid', !!e); return !e; };
 const valido = () => { const maus = Object.keys(regras).filter(id => !ver(id)); if (maus[0]) $('#' + maus[0]).focus(); return !maus.length; };
 Object.keys(regras).forEach(id => { $('#' + id).addEventListener('input', () => { mensagem(); if ($('#' + id).getAttribute('aria-invalid') == 'true') ver(id); }); });
-$('#dicas').onchange = mensagem;
+if (S.whatsapp) { $('#falar').href = `https://wa.me/${S.whatsapp}?text=${encodeURIComponent('Olá, Ana Catarina. Tenho uma pergunta sobre o teste à água.')}`; $('#directo').hidden = false; }
+// A ligação da calculadora abre a pergunta com a explicação
+$('[href="#conta-peso"]').onclick = () => { $('#conta-peso').open = true; };
 const estado = t => $('#estado').textContent = t;
 $('#form').onsubmit = e => {
   e.preventDefault();
@@ -91,9 +103,9 @@ if (S.email) {
     estado('Abriu-se o seu e-mail com a mensagem. O pedido só segue quando a enviar.');
   };
 }
-contas();
+contas(); mensagem();
 
-// Botão fixo no telemóvel: aparece depois da calculadora e esconde-se no pedido
+// Botão fixo no telemóvel: só aparece quando não há outro botão do teste, nem o pedido, à vista
 const vistos = new Set();
-new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? vistos.add(e.target) : vistos.delete(e.target)); $('#fixo').classList.toggle('ver', !vistos.size); }).observe($('#contas'));
-new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? vistos.add(e.target) : vistos.delete(e.target)); $('#fixo').classList.toggle('ver', !vistos.size); }).observe($('#pedido'));
+const olho = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? vistos.add(e.target) : vistos.delete(e.target)); $('#fixo').classList.toggle('ver', !vistos.size); });
+document.querySelectorAll('main .sinal, #pedido').forEach(b => olho.observe(b));

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Teste à água em casa, distrito de Lisboa | Ana Catarina, distribuidora Filtrarte</title>
-<meta name="description" content="Faça a conta aos garrafões da sua casa e peça um teste ao cloro e ao calcário da sua torneira. Ana Catarina, distribuidora Filtrarte, distrito de Lisboa.">
+<title>Quanta água beber e teste à água em casa, Lisboa | Ana Catarina</title>
+<meta name="description" content="Veja quanta água precisa por dia, pelo seu peso, e peça o teste ao cloro e ao calcário da sua torneira, em casa. Distrito de Lisboa.">
 <meta name="robots" content="noindex"><!-- tirar ao publicar -->
 <meta name="theme-color" content="#17628b">
 <link rel="icon" href="imagens/simbolo-preto.svg" type="image/svg+xml">
@@ -29,73 +29,78 @@
 
 <main id="principal">
 <section class="agua" id="contas" aria-labelledby="t-contas"><div class="dentro">
-  <h1 id="t-contas">Quantos garrafões carrega por ano?</h1>
+  <h1 id="t-contas">Quanta água precisa o seu corpo?</h1>
   <div class="conta">
     <div class="pergunta">
-      <label for="semana">Garrafões de 6 litros que compra por semana</label>
-      <div class="passo">
-        <button type="button" id="menos" aria-label="Menos um garrafão">−</button>
-        <input id="semana" type="number" inputmode="numeric" min="1" max="14" step="1" value="5">
-        <button type="button" id="mais" aria-label="Mais um garrafão">+</button>
-      </div>
+      <div class="peso"><label for="peso">O seu peso</label><span class="caixa"><input id="peso" type="number" inputmode="numeric" min="45" max="110" step="1" value="70" aria-describedby="e-peso"> kg</span></div>
+      <input id="regua" type="range" min="45" max="110" step="1" value="70" aria-label="Peso em quilos">
+      <fieldset class="idade"><legend>A sua idade</legend>
+        <label><input type="radio" name="idade" value="35" checked><span>19 a 50</span></label>
+        <label><input type="radio" name="idade" value="30"><span>51 ou mais</span></label>
+      </fieldset>
+      <p id="e-peso" role="status"></p>
     </div>
-    <dl class="totais" aria-live="polite">
-      <div><dt>garrafões por ano</dt><dd id="r-ano">260</dd></div>
-      <div><dt>de água para carregar</dt><dd id="r-kg">1560 kg</dd></div>
-      <div><dt>em garrafões</dt><dd id="r-euro">218 €</dd></div>
-    </dl>
+    <div class="total" aria-live="polite">
+      <p class="litros" id="r-litros">2,5 L</p>
+      <p>de água por dia, a contar com a dos alimentos.</p>
+      <p class="beber">A beber: <b id="r-copos">8 a 10 copos</b></p>
+    </div>
     <div class="pedir">
-      <a class="botao claro" href="#pedido">Pedir o teste à água</a>
-      <p class="nota">Meço o cloro e o calcário da sua torneira, à sua frente. Sou distribuidora Filtrarte e vendo equipamentos para a água.</p>
+      <p>E a água que bebe? Meço o cloro e o calcário da sua torneira, à sua frente.</p>
+      <a class="botao sinal" href="#pedido">Pedir o teste à água</a>
+      <p class="nota">Visita comercial: vendo equipamentos para a água.</p>
     </div>
   </div>
-  <div class="ano">
-    <div id="campo" aria-hidden="true"></div>
-    <div class="legenda" aria-hidden="true"><span><i></i>Uma semana</span><span>Um ano</span></div>
+  <div class="hoje">
+    <h2 id="t-copos">Quantos já bebeu hoje?</h2>
+    <div class="copos" id="copos" role="group" aria-labelledby="t-copos"></div>
+    <p id="dito" aria-live="polite">Toque nos copos que já bebeu.</p>
   </div>
+  <p class="nota">Estimativa para adultos saudáveis, em copos de 200 ml. <a href="#conta-peso">De onde vem a conta</a>. Na gravidez, a amamentar, com doença dos rins ou do coração, ou com restrição de líquidos, siga o que o seu médico disser.</p>
 </div></section>
 
-<section aria-labelledby="t-ano"><div class="dentro">
-  <h2 id="t-ano">A mesma água, um ano depois</h2>
-  <dl class="linhas">
-    <div><dt>Em garrafões</dt><dd class="valor laranja" id="l-garrafoes">218 €</dd>
-      <dd class="texto"><label>A <input class="preco" id="preco" type="text" inputmode="decimal" value="0,84" aria-describedby="n-preco"> € cada garrafão. Mude para o preço que paga.</label></dd></div>
-    <div><dt>Da torneira</dt><dd class="valor" id="l-torneira">menos de 1 €</dd>
-      <dd class="texto">Só o consumo de água, no primeiro escalão.</dd></div>
-    <div><dt>Com equipamento</dt><dd class="valor">por escrito</dd>
-      <dd class="texto">Conta a compra, a instalação, os filtros e a revisão. Fazemos a soma na visita, com IVA. Se não compensar, digo-lhe.</dd></div>
-  </dl>
-  <p class="nota" id="n-preco">Valores indicativos. Garrafões a 0,14 € por litro e água da rede: <a href="https://www.deco.proteste.pt/sustentabilidade/artigo/como-verificar-qualidade-da-agua-da-torneira" rel="noopener">DECO PROteste, março de 2024</a>. Peso: cerca de 1 kg por litro.</p>
-</div></section>
-
-<section id="habitos" aria-labelledby="t-habitos"><div class="dentro">
-  <h2 id="t-habitos">Quantos copos já bebeu hoje?</h2>
-  <p class="lead">Em geral, <a href="https://www.sns24.gov.pt/pt/tema/prevencao-e-cuidados-de-saude/hidratacao/" rel="noopener">o SNS 24 recomenda</a> que os adultos bebam entre 1,5 e 2 litros de água por dia: 8 a 10 copos. Varia com a pessoa, o calor e o esforço.</p>
-  <div class="copos" id="copos" role="group" aria-label="Copos de água bebidos hoje"></div>
-  <p id="dito" aria-live="polite">Toque nos copos que já bebeu.</p>
-  <div class="dois">
-    <div><h3>Beber bem</h3><p>A água contribui para a manutenção de funções físicas e cognitivas normais e da regulação normal da temperatura corporal. O efeito obtém-se com pelo menos 2,0 litros por dia, de todas as fontes.</p></div>
-    <div><h3>Beber pouco</h3><p>Sede, boca seca, cansaço, dor de cabeça e tonturas ao levantar podem ser sinais de desidratação ligeira. Se piorar, ligue para o SNS 24: <a href="tel:808242424">808 24 24 24</a>.</p></div>
-  </div>
-  <h3 class="sub">Por qual destes hábitos começava amanhã?</h3>
-  <ul class="cinco">
-    <li><b>À vista</b><span>Um jarro na mesa e uma garrafa na mochila.</span></li>
-    <li><b>Em cada rotina</b><span>Um copo ao acordar, às refeições e ao chegar a casa.</span></li>
-    <li><b>Com sabor</b><span>Limão, pepino ou hortelã.</span></li>
-    <li><b>No prato</b><span>Sopa, fruta e legumes também hidratam.</span></li>
-    <li><b>No calor</b><span>Pouco de cada vez, mesmo sem sede.</span></li>
+<section id="beneficios" aria-labelledby="t-beneficios"><div class="dentro">
+  <h2 id="t-beneficios">O que ganha em beber água suficiente</h2>
+  <ul class="seis">
+    <li><b>Corpo e mente</b><span>Contribui para as funções físicas e cognitivas normais.</span></li>
+    <li><b>Temperatura</b><span>Contribui para a regulação normal da temperatura do corpo.</span></li>
+    <li><b>Células</b><span>Transporta os nutrientes e o oxigénio.</span></li>
+    <li><b>Digestão</b><span>Ajuda o corpo a digerir os alimentos.</span></li>
+    <li><b>Limpeza</b><span>Ajuda a eliminar resíduos pela urina.</span></li>
+    <li><b>Movimento</b><span>Lubrifica e protege as articulações.</span></li>
   </ul>
+  <p class="nota">Os dois primeiros são <a href="https://eur-lex.europa.eu/legal-content/PT/TXT/HTML/?uri=CELEX:32012R0432" rel="noopener">reconhecidos pela União Europeia</a>, com pelo menos 2,0 litros por dia, de todas as fontes. Os outros são funções da água <a href="https://www.sns24.gov.pt/pt/tema/prevencao-e-cuidados-de-saude/hidratacao/" rel="noopener">descritas pelo SNS 24</a>.</p>
 </div></section>
 
-<section id="torneira" aria-labelledby="t-torneira"><div class="dentro">
-  <h2 id="t-torneira">A água da torneira é, em regra, segura</h2>
-  <p class="numero">98,84%</p>
-  <p>da água na torneira foi classificada como segura em Portugal continental, em 2025, segundo a <a href="https://www.ersar.pt/pt_site-comunicacao_site-noticia_agua_consumo_humano_patamar_excelencia_Portugal.html" rel="noopener">ERSAR, a entidade que regula a água</a>.</p>
-  <div class="tres">
-    <div><h3>Se sabe a cloro</h3><p>O cloro desinfeta a água e pode notar-se no sabor. Experimente primeiro um jarro no frigorífico: o sabor passa.</p></div>
-    <div><h3>Se deixa calcário</h3><p>A água dura pode deixar calcário nas máquinas e faz o sabão render menos. Na zona de Lisboa é, de um modo geral, macia, menos em Cascais.</p></div>
-    <div><h3>Se pensa em filtrar</h3><p>É uma escolha de sabor e de comodidade. Na água da rede, não é preciso. Se já gosta da sua, talvez não precise de nada.</p></div>
+<section id="peso-e-agua" aria-labelledby="t-peso"><div class="dentro lado">
+  <div>
+    <h2 id="t-peso">Quanto mais pesa, mais água precisa</h2>
+    <p class="lead" id="r-dez">Acima dos 2 litros, cada 10 kg pedem cerca de 350 ml a mais por dia.</p>
+    <p class="lead">Um <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9764345/" rel="noopener">estudo com 5604 pessoas de 26 países</a> confirma que a água que o corpo gasta sobe com o tamanho do corpo, o esforço e o calor.</p>
   </div>
+  <ol class="barras" id="barras" aria-label="Litros de água por dia, por peso"></ol>
+</div></section>
+
+<section id="habitos" aria-labelledby="t-habitos"><div class="dentro lado">
+  <div>
+    <h2 id="t-habitos">Em média, bebemos menos de 1 litro</h2>
+    <p class="numero">0,96 L</p>
+    <p>Água que um adulto bebia por dia em Portugal, sem contar outras bebidas nem alimentos (<a href="https://ian-af.up.pt/ingest-gua-grupo-et-rio-0" rel="noopener">Inquérito Alimentar Nacional, 2015-2016</a>). O SNS 24 recomenda 1,5 a 2 litros.</p>
+  </div>
+  <div>
+    <fieldset class="motivos" id="motivos"><legend>E em sua casa, o que atrapalha?</legend></fieldset>
+    <div class="resposta" id="resposta" aria-live="polite" hidden><p id="r-motivo"></p><a class="botao sinal" href="#pedido">Pedir o teste à água</a></div>
+  </div>
+</div></section>
+
+<section id="pura" aria-labelledby="t-pura"><div class="dentro">
+  <h2 id="t-pura">Água pura é água limpa, segura e com minerais</h2>
+  <div class="tres">
+    <div><h3>Limpa e segura</h3><p>Em 2025, 98,84% da água na torneira foi classificada como segura em Portugal continental, segundo a <a href="https://www.ersar.pt/pt_site-comunicacao_site-noticia_agua_consumo_humano_patamar_excelencia_Portugal.html" rel="noopener">ERSAR</a>.</p></div>
+    <div><h3>Com minerais</h3><p>Pura não quer dizer sem nada. O cálcio e o magnésio são naturais na água.</p></div>
+    <div><h3>Boa de beber</h3><p>O cloro desinfeta e pode notar-se no sabor. Os canos e a torneira também contam.</p></div>
+  </div>
+  <div class="convite"><p>E a da sua casa? Meço o cloro e o calcário, vejo o filtro da torneira e explico o que quer dizer.</p><a class="botao sinal" href="#pedido">Pedir o teste à água</a></div>
 </div></section>
 
 <section id="visita" aria-labelledby="t-visita"><div class="dentro visita">
@@ -113,9 +118,29 @@
   <figure><img src="imagens/medir.webp" alt="Frasco graduado com uma amostra de água durante o teste do calcário" width="509" height="676" loading="lazy"><figcaption class="nota">Teste do calcário: conta-se quantas gotas são precisas para a cor mudar.</figcaption></figure>
 </div></section>
 
+<section class="agua" id="pedido" aria-labelledby="t-pedido"><div class="dentro pedido">
+  <div>
+    <h2 id="t-pedido">Peça o teste à água da sua casa</h2>
+    <p class="lead">Diga-me onde vive e combinamos o dia. Meço à sua frente, explico o que quer dizer e fica com os resultados por escrito.</p>
+    <p class="directo" id="directo" hidden>Prefere falar primeiro? <a id="falar" target="_blank" rel="noopener">Escreva-me no WhatsApp</a></p>
+    <p class="nota" style="margin-top:1.5rem">Visitas no distrito de Lisboa. É uma visita comercial: sou distribuidora Filtrarte e vendo equipamentos para a água.</p>
+  </div>
+  <form id="form" novalidate>
+    <div><label for="nome">Nome</label><input id="nome" name="nome" autocomplete="name" required maxlength="80" aria-describedby="e-nome"><p class="erro" id="e-nome"></p></div>
+    <div><label for="telefone">Telefone</label><input id="telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel-national" required maxlength="20" aria-describedby="e-telefone"><p class="erro" id="e-telefone"></p></div>
+    <div><label for="concelho">Concelho</label><select id="concelho" name="concelho" required aria-describedby="e-concelho"><option value="">Escolher</option></select><p class="erro" id="e-concelho"></p></div>
+    <div><label class="aceito"><input type="checkbox" id="aceito" required aria-describedby="e-aceito"><span>Aceito que a Ana Catarina use estes dados para responder a este pedido. <a href="privacidade.html">Como trato os seus dados</a></span></label><p class="erro" id="e-aceito"></p></div>
+    <button class="botao sinal" type="submit" id="enviar">Pedir o teste por WhatsApp</button>
+    <button class="porEmail" type="button" id="email" hidden>Prefiro enviar por e-mail</button>
+    <details class="previa"><summary>Ver a mensagem que vai enviar</summary><p id="mensagem"></p></details>
+    <p class="nota" id="estado" role="status"></p>
+    <noscript><p class="nota">Para enviar o pedido por aqui, ative o JavaScript no navegador.</p></noscript>
+  </form>
+</div></section>
+
 <section id="equipamentos" aria-labelledby="t-gama"><div class="dentro">
   <h2 id="t-gama">Se quiser mudar alguma coisa</h2>
-  <p class="lead">Cada equipamento responde a uma vontade diferente. O preço é dado na visita, por escrito, com IVA e instalação.</p>
+  <p class="lead">Na água da rede, um equipamento não é preciso: é uma escolha de sabor e comodidade. Na visita vê qual faz sentido e recebe o preço por escrito, com IVA e instalação.</p>
   <ul class="gama">
     <li><img src="imagens/sabor.webp" alt="Filtro debaixo do lava-loiça" width="900" height="900" loading="lazy"><h3>Outro sabor</h3><p>Microfiltração em duas fases. Mantém os minerais.</p></li>
     <li><img src="imagens/menos-sais.webp" alt="Equipamento de osmose inversa em cima da bancada" width="825" height="1200" loading="lazy"><h3>Menos sais</h3><p>Osmose inversa. Retira também minerais e usa mais água.</p></li>
@@ -125,6 +150,7 @@
     <li><img src="imagens/negocio.webp" alt="Dispensador de água num escritório" width="545" height="794" loading="lazy"><h3>No trabalho</h3><p>Dispensador de água ambiente, fria e quente.</p></li>
   </ul>
   <p class="nota" style="margin-top:2.5rem">Fotografias e características indicadas pela marca, em filtrarte.com. Um filtro tem de ser trocado a tempo: a proposta diz quando e quanto custa.</p>
+  <div class="bonus"><h3>E um bónus: menos garrafões</h3><p>Uma família de quatro que beba 1 litro cada por dia usa mais de 240 garrafões por ano, cerca de 204 €. A mesma água, da torneira, custa menos de 1 €. Se escolher um equipamento, some a compra, os filtros e a revisão.</p><p class="nota">Valores indicativos: <a href="https://www.deco.proteste.pt/sustentabilidade/artigo/como-verificar-qualidade-da-agua-da-torneira" rel="noopener">DECO PROteste, março de 2024</a>.</p></div>
 </div></section>
 
 <section id="perguntas" aria-labelledby="t-perguntas"><div class="dentro">
@@ -134,30 +160,15 @@
     <details><summary>Já ouvi falar de testes que mudam a cor da água para assustar.</summary><p>Também há associações de consumidores a avisar disso. Aqui explico antes o que a cor mede, escrevo o resultado ao lado do valor de referência e não digo que a sua água é má.</p></details>
     <details><summary>Quanto custa um equipamento?</summary><p>Depende do que quer mudar. Recebe por escrito o preço total, com IVA e instalação, e o custo dos filtros e da revisão por ano.</p></details>
     <details><summary>E se comprar e mudar de ideias?</summary><p>Num contrato assinado em sua casa, a lei prevê 30 dias para desistir, sem indicar o motivo, a contar do dia em que recebe o equipamento.</p></details>
-    <details><summary>Estes equipamentos ajudam num problema de saúde?</summary><p>Não lhe posso dizer isso. Os benefícios de que falo são de beber água. Perguntas de saúde são para o seu médico.</p></details>
+    <details><summary>A água filtrada faz melhor à saúde?</summary><p>Não tenho prova disso. A água da rede já tem de cumprir regras de saúde. O que está provado é o bem que faz beber água suficiente. Se bebe menos por causa do sabor, aí um filtro pode ajudar no hábito. Perguntas sobre doenças são para o seu médico.</p></details>
+    <details id="conta-peso"><summary>De onde vem a conta por peso?</summary><p>Da <a href="https://www.dge.de/wissenschaft/referenzwerte/wasser/" rel="noopener">Sociedade Alemã de Nutrição</a>: 35 ml por quilo e por dia até aos 50 anos, 30 ml a partir dos 51, a contar com bebidas e alimentos. Dessa água, 62 a 80% vem do que se bebe, conforme a fonte. É uma estimativa: a <a href="https://efsa.onlinelibrary.wiley.com/doi/10.2903/j.efsa.2010.1459" rel="noopener">referência europeia</a> não usa o peso e indica 2,0 litros para mulheres e 2,5 para homens. Com excesso de peso, a conta pode dar a mais.</p></details>
+    <details><summary>Posso beber água a mais?</summary><p>Sim. Muita água em pouco tempo pode fazer mal. Reparta-a pelo dia e não force. Se o seu médico lhe limitou os líquidos, siga o que ele disse.</p></details>
+    <details><summary>Que cuidados posso ter já com a água de casa?</summary><p>Limpe o filtro da ponta da torneira de seis em seis meses. Em prédios com canos antigos, deixe correr a água na primeira utilização do dia; se forem de chumbo, substitua-os. O depósito do prédio lava-se e desinfeta-se pelo menos uma vez por ano. Água de furo ou poço em geral não é própria para beber, mesmo com bom aspeto: peça a análise a um laboratório acreditado. Indicações dos <a href="https://www.smas-vfxira.pt/smasvfxira/uploads/writer_file/document/111/Cuidados_a_ter_com_rede_predial.pdf" rel="noopener">SMAS de Vila Franca de Xira</a> e da <a href="https://ersarwebsitedocsstorage.blob.core.windows.net/documents/docs/cadernos-de-sensibilizacao/a-qualidade-da-agua-na-torneira/a-qualidade-da-agua-na-torneira.pdf" rel="noopener">ERSAR</a>.</p></details>
     <details><summary>A minha casa é arrendada.</summary><p>Podemos fazer o teste na mesma. Para instalar um equipamento, precisa da autorização de quem lhe arrenda a casa.</p></details>
   </div>
+  <div class="convite"><p>Quer saber que água tem em casa? Combinamos o dia.</p><a class="botao sinal" href="#pedido">Pedir o teste à água</a></div>
 </div></section>
 
-<section class="agua" id="pedido" aria-labelledby="t-pedido"><div class="dentro pedido">
-  <div>
-    <h2 id="t-pedido">Peça o teste à água da sua casa</h2>
-    <p class="lead">Quer saber quanto cloro e calcário tem a água da sua torneira? Meço à sua frente e explico o que quer dizer.</p>
-    <p class="nota" style="margin-top:1.5rem">Visitas no distrito de Lisboa. É uma visita comercial: vendo equipamentos para a água.</p>
-  </div>
-  <form id="form" novalidate>
-    <div><label for="nome">Nome</label><input id="nome" name="nome" autocomplete="name" required maxlength="80" aria-describedby="e-nome"><p class="erro" id="e-nome"></p></div>
-    <div><label for="telefone">Telefone</label><input id="telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel-national" required maxlength="20" aria-describedby="e-telefone"><p class="erro" id="e-telefone"></p></div>
-    <div><label for="concelho">Concelho</label><select id="concelho" name="concelho" required aria-describedby="e-concelho"><option value="">Escolher</option></select><p class="erro" id="e-concelho"></p></div>
-    <div><label class="aceito"><input type="checkbox" id="aceito" required aria-describedby="e-aceito"><span>Aceito que a Ana Catarina use estes dados para responder a este pedido. <a href="privacidade.html">Como trato os seus dados</a></span></label><p class="erro" id="e-aceito"></p></div>
-    <div><label class="aceito"><input type="checkbox" id="dicas"><span>Opcional: quero receber uma dica por mês sobre hábitos de água. Posso sair quando quiser.</span></label></div>
-    <div><p class="nota" style="margin-bottom:.5rem">A mensagem que vai enviar:</p><p id="mensagem"></p></div>
-    <button class="botao" type="submit" id="enviar">Abrir no WhatsApp</button>
-    <button class="porEmail" type="button" id="email" hidden>Prefiro enviar por e-mail</button>
-    <p class="nota" id="estado" role="status"></p>
-    <noscript><p class="nota">Para enviar o pedido por aqui, ative o JavaScript no navegador.</p></noscript>
-  </form>
-</div></section>
 </main>
 
 <footer><div class="dentro">
@@ -169,14 +180,24 @@
     <li data-se="email" hidden></li>
   </ul>
   <details><summary>De onde vêm os números</summary><ul>
-    <li><a href="https://www.sns24.gov.pt/pt/tema/prevencao-e-cuidados-de-saude/hidratacao/" rel="noopener">SNS 24, hidratação</a>: quanto beber, sinais e hábitos.</li>
+    <li><a href="https://www.sns24.gov.pt/pt/tema/prevencao-e-cuidados-de-saude/hidratacao/" rel="noopener">SNS 24, hidratação</a>: quanto beber, funções da água, sinais e hábitos.</li>
+    <li><a href="https://www.dge.de/wissenschaft/referenzwerte/wasser/" rel="noopener">Sociedade Alemã de Nutrição (DGE)</a>: água por quilo de peso e por idade.</li>
+    <li><a href="https://efsa.onlinelibrary.wiley.com/doi/10.2903/j.efsa.2010.1459" rel="noopener">EFSA, 2010</a>: referência europeia para a água.</li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9764345/" rel="noopener">Yamada e outros, Science, 2022</a>: água gasta por dia em 5604 pessoas.</li>
+    <li><a href="https://europepmc.org/article/MED/29933347" rel="noopener">Wittbrodt e Millard-Stafford, 2018</a>: desidratação e atenção, 33 estudos.</li>
     <li><a href="https://eur-lex.europa.eu/legal-content/PT/TXT/HTML/?uri=CELEX:32012R0432" rel="noopener">Regulamento (UE) 432/2012</a>: frases sobre os benefícios de beber água.</li>
+    <li><a href="https://ian-af.up.pt/ingest-gua-grupo-et-rio-0" rel="noopener">Inquérito Alimentar Nacional, 2015-2016</a>: água que se bebe em Portugal.</li>
+    <li><a href="https://www.who.int/news-room/fact-sheets/detail/drinking-water" rel="noopener">Organização Mundial da Saúde</a>: água e saúde.</li>
     <li><a href="https://www.ersar.pt/pt_site-comunicacao_site-noticia_agua_consumo_humano_patamar_excelencia_Portugal.html" rel="noopener">ERSAR</a>: 98,84% de água segura em 2025, Portugal continental.</li>
-    <li><a href="https://www.deco.proteste.pt/sustentabilidade/artigo/como-verificar-qualidade-da-agua-da-torneira" rel="noopener">DECO PROteste, março de 2024</a>: preços, cloro, calcário e filtros.</li>
+    <li><a href="https://ersarwebsitedocsstorage.blob.core.windows.net/documents/docs/cadernos-de-sensibilizacao/a-qualidade-da-agua-na-torneira/a-qualidade-da-agua-na-torneira.pdf" rel="noopener">ERSAR, A qualidade da água na torneira</a>: cloro, dureza, canos e filtros.</li>
+    <li><a href="https://environment.ec.europa.eu/news/new-eu-rules-limit-pfas-drinking-water-2026-01-12_en" rel="noopener">Comissão Europeia, janeiro de 2026</a>: PFAS na água.</li>
+    <li><a href="https://www.smas-vfxira.pt/smasvfxira/uploads/writer_file/document/111/Cuidados_a_ter_com_rede_predial.pdf" rel="noopener">SMAS de Vila Franca de Xira</a>: cuidados com os canos do prédio.</li>
+    <li><a href="https://www.deco.proteste.pt/sustentabilidade/artigo/como-verificar-qualidade-da-agua-da-torneira" rel="noopener">DECO PROteste, março de 2024</a>: preços, cloro e filtros.</li>
     <li><a href="https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?artigo_id=2062A0010&amp;nid=2062&amp;tabela=leis&amp;pagina=1&amp;ficha=1&amp;nversao=" rel="noopener">Decreto-Lei 24/2014, artigo 10.º</a>: 30 dias para desistir.</li>
+    <li>Fontes consultadas em dezembro de 2026.</li>
   </ul></details>
 </div></footer>
-<div id="fixo"><a class="botao" href="#pedido">Pedir o teste à água</a></div>
+<div id="fixo"><a class="botao sinal" href="#pedido">Pedir o teste à água</a></div>
 <script src="config.js"></script>
 <script src="site.js"></script>
 </body>

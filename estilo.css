@@ -1,6 +1,6 @@
 @font-face{font-family:Montserrat;src:url(letras/Montserrat-Regular.ttf);font-weight:400;font-display:swap}
 @font-face{font-family:Montserrat;src:url(letras/Montserrat-Medium.ttf);font-weight:500 700;font-display:swap}
-/* Cores da apresentação de visita: tinta, água, clara. O laranja é só para o que a casa compra. */
+/* Cores da apresentação de visita: tinta, água, clara. O laranja é só para o botão que pede o teste. */
 :root{--tinta:#10324a;--fundo:#17628b;--agua:#2b86b8;--garrafa:#6fb0d2;--clara:#e3f1f7;--cinza:#4c5f6c;--risco:#b9cad4;--sinal:#ff9466;--sinal-escuro:#b93c12;
  --lado:clamp(1.25rem,5vw,5rem);--largo:72rem;color-scheme:light}
 *{box-sizing:border-box}
@@ -24,6 +24,7 @@ section{padding-block:clamp(4rem,9vw,7.5rem);scroll-margin-top:0}
 .botao{display:inline-flex;align-items:center;justify-content:center;min-height:3.5rem;padding:.75rem 1.75rem;border:0;border-radius:.375rem;background:var(--tinta);color:#fff;font-family:inherit;font-size:1.0625rem;line-height:1.25;text-align:center;text-decoration:none;cursor:pointer}
 .botao:hover{background:#1c4c6d}
 .claro{background:#fff;color:var(--tinta)}.claro:hover{background:var(--clara)}
+.sinal{background:var(--sinal);color:var(--tinta)}.sinal:hover{background:#ffab86}
 
 /* aviso de pré-visualização */
 #falta{background:#fff3c9;color:#4a3a00;font-size:.875rem;line-height:1.45;padding:.75rem var(--lado)}
@@ -38,57 +39,77 @@ header .dentro{display:flex;align-items:center;justify-content:space-between;gap
 header .botao{white-space:nowrap;min-height:2.75rem;padding:.5rem 1rem;font-size:.9375rem;background:transparent;box-shadow:inset 0 0 0 1.5px #fff}
 header .botao:hover{background:#fff;color:var(--tinta)}
 #contas{margin-top:-1px;padding-block:clamp(2rem,5vw,4rem) clamp(3rem,6vw,5rem)}
-.conta{display:grid;gap:2rem;margin-top:clamp(2rem,4vw,3rem)}
-.pergunta{display:flex;align-items:center;gap:1rem 1.25rem;flex-wrap:wrap}
-.pergunta>label{max-width:15rem;line-height:1.35}
-.passo{display:flex;align-items:center;background:#fff;color:var(--tinta);border-radius:.375rem;overflow:hidden}
-.passo button{width:3.5rem;height:3.5rem;border:0;background:none;color:inherit;font:500 1.75rem/1 Montserrat,sans-serif;cursor:pointer}
-.passo button:hover{background:var(--clara)}.passo button:disabled{opacity:.3;cursor:default}
-.passo :focus-visible{outline-offset:-4px}
-.passo input{width:3.25rem;height:3.5rem;border:0;background:none;color:inherit;font:500 1.625rem/1 Montserrat,sans-serif;text-align:center;-moz-appearance:textfield;appearance:textfield}
-.passo input::-webkit-inner-spin-button{appearance:none}
-.totais{display:grid;grid-template-columns:auto auto;gap:1.25rem 2.5rem;justify-content:start;align-items:baseline}
-.totais div:first-child{grid-column:1/-1}
-.totais dt{font-size:1rem}.totais dd{font-weight:500;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;font-size:clamp(1.75rem,4vw,2.5rem)}
-.totais div{display:flex;flex-direction:column-reverse}
-.totais div:first-child dd{font-size:clamp(5rem,15vw,10rem);line-height:.95;margin-left:-.04em}
+#contas .nota{max-width:52rem}
+.conta{display:grid;gap:1.75rem;margin-top:clamp(2rem,4vw,3rem)}
+.pergunta{display:grid;gap:1.25rem;max-width:22rem}
+.peso{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.caixa{display:flex;align-items:center;gap:.25rem;background:#fff;color:var(--tinta);border-radius:.375rem;padding-right:1rem;font-weight:500}
+.caixa input{width:5rem;height:3.5rem;border:0;background:none;color:inherit;font:500 1.75rem/1 Montserrat,sans-serif;text-align:right;padding:0 .25rem 0 0;-moz-appearance:textfield;appearance:textfield}
+.caixa input::-webkit-inner-spin-button{appearance:none}
+#regua{width:100%;height:2.75rem;margin:0;background:none;cursor:pointer;-webkit-appearance:none;appearance:none}
+#regua::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:#8fc0da}
+#regua::-moz-range-track{height:4px;border-radius:2px;background:#8fc0da}
+#regua::-webkit-slider-thumb{-webkit-appearance:none;width:1.75rem;height:1.75rem;margin-top:-.75rem;border-radius:50%;background:#fff}
+#regua::-moz-range-thumb{width:1.75rem;height:1.75rem;border:0;border-radius:50%;background:#fff}
+.idade{border:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.idade legend{padding:0;margin-bottom:.5rem}
+.idade label{flex:1;position:relative}
+.idade input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.idade span{display:flex;align-items:center;justify-content:center;min-height:2.75rem;padding:.5rem .75rem;border-radius:.375rem;box-shadow:inset 0 0 0 1.5px #fff;white-space:nowrap}
+.idade :checked+span{background:#fff;color:var(--tinta)}
+.idade :focus-visible+span{outline:3px solid var(--sinal);outline-offset:3px}
+#e-peso:empty{display:none}
+.litros{font-weight:500;letter-spacing:-.05em;line-height:.95;font-size:clamp(5rem,15vw,9.5rem);margin:0 0 .75rem -.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.beber{margin-top:.5rem;font-size:1.25rem}
 .pedir{display:grid;gap:1rem;justify-items:start}
 .pedir p{max-width:27rem}
-.ano{margin-top:clamp(2rem,4vw,3rem)}
-.ano svg{width:100%;height:auto}
-#campo:empty{aspect-ratio:8}@media(max-width:47.99rem){#campo:empty{aspect-ratio:520/274}}
-.legenda{display:flex;justify-content:space-between;gap:1rem;margin-top:.75rem;font-size:.875rem}
-.legenda i{display:inline-block;width:.75rem;height:.75rem;border-radius:2px;background:var(--sinal);margin-right:.5rem}
-@media(prefers-reduced-motion:no-preference){#campo{animation:encher 1.4s cubic-bezier(.3,.6,.2,1) both}@keyframes encher{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}}
+.hoje{margin-top:clamp(2.5rem,5vw,4rem)}
+.hoje h2{font-size:clamp(1.375rem,2.5vw,1.75rem);letter-spacing:-.02em}
+
+/* litros por peso */
+.barras{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(.375rem,1.5vw,1.5rem);height:clamp(15rem,32vw,22rem);margin-top:2.5rem}
+.barras li{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;text-align:center;min-height:0;height:100%}
+.barras b{font-size:clamp(.9375rem,2vw,1.5rem);letter-spacing:-.02em;margin-bottom:.5rem;white-space:nowrap}
+.barras i{display:block;background:var(--garrafa);border-radius:.25rem .25rem 0 0;flex:none;transition:height .3s}
+.barras span{padding-top:.5rem;border-top:2px solid var(--tinta);font-size:clamp(.8125rem,1.5vw,1rem);white-space:nowrap}
+.barras .seu i{background:var(--fundo)}.barras .seu span{font-weight:500}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* o mesmo ano de três maneiras */
-.linhas{margin-top:2.5rem;border-top:2px solid var(--tinta)}
-.linhas>div{display:grid;grid-template-columns:1fr auto;gap:.25rem 1.5rem;padding:1.25rem 0;border-bottom:1px solid var(--risco);align-items:baseline}
-.linhas dt{font-weight:500;font-size:clamp(1.0625rem,2vw,1.25rem)}
-.linhas dd.valor{white-space:nowrap;font-weight:500;font-size:clamp(1.5rem,3.4vw,2.25rem);letter-spacing:-.03em;text-align:right;font-variant-numeric:tabular-nums}
-.linhas dd.texto{grid-column:1/-1;color:var(--cinza);max-width:40rem}
-.laranja{color:var(--sinal-escuro)}
-.preco{display:inline-block;min-height:2.75rem;width:5rem;padding:.35rem .5rem;border:1.5px solid var(--tinta);border-radius:.25rem;font:500 1rem Montserrat,sans-serif;color:var(--tinta);text-align:right;background:#fff}
-.linhas label{font-weight:400}
-#n-preco{margin-top:1.25rem}
-
 /* copos */
-#habitos{background:var(--clara)}
-.copos{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem;max-width:44rem;margin-top:2rem;border:0}
-.copos button{border:0;background:none;padding:.25rem;cursor:pointer;color:var(--tinta)}
+#peso-e-agua,#pura{background:var(--clara)}
+.seis{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:1.75rem 1.25rem;margin-top:2.5rem}
+.seis li{border-top:3px solid var(--agua);padding-top:1rem}
+.seis b{display:block;font-size:clamp(1.1875rem,2.6vw,2.125rem);line-height:1.15;letter-spacing:-.025em}
+.seis span{display:block;margin-top:.5rem;max-width:22rem}
+.seis+.nota{margin-top:2rem}
+.copos{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem;margin-top:1.25rem}
+.copos button{border:0;background:none;padding:.25rem;cursor:pointer;color:inherit}
 .copos svg{width:100%}
 .copos .cheio{transition:transform .35s cubic-bezier(.3,.7,.2,1);transform:translateY(100%)}
 .copos [aria-pressed=true] .cheio{transform:none}
 #dito{min-height:3.5rem;margin-top:1rem;font-weight:500;font-size:1.125rem}
-.dois{display:grid;gap:2.5rem;margin-top:3rem}
-.dois p{margin-top:.75rem;max-width:32rem}
-.cinco{list-style:none;display:grid;gap:0;margin-top:1.25rem;border-top:2px solid var(--tinta)}
-.cinco li{display:grid;grid-template-columns:9rem 1fr;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--risco)}
-.sub{margin-top:clamp(3rem,6vw,4.5rem)}
 
-/* torneira */
-.numero{font-weight:500;font-size:clamp(4.25rem,16vw,11.5rem);letter-spacing:-.06em;line-height:1;margin:1.5rem 0 .75rem -.05em;color:var(--agua)}
+
+/* texto de um lado, prova do outro */
+.lado{display:grid;gap:2.5rem}
+.lado .barras{margin-top:0}
+.motivos{border:0;display:grid;gap:.625rem}
+.motivos legend{font-size:1.5rem;line-height:1.25;letter-spacing:-.02em;padding:0;margin-bottom:1.25rem}
+.motivos label{position:relative}
+.motivos input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.motivos span{display:flex;align-items:center;min-height:3.5rem;padding:.75rem 1.25rem;border-radius:.375rem;background:var(--clara);font-size:1.0625rem}
+.motivos label:hover span{background:#d0e6f1}
+.motivos :checked+span{background:var(--tinta);color:#fff}
+.motivos :focus-visible+span{outline:3px solid var(--sinal);outline-offset:3px}
+.resposta{margin-top:1.5rem}.resposta .botao{margin-top:1.25rem}
+.convite{display:grid;gap:1.25rem;justify-items:start;margin-top:3rem}
+.convite p{font-weight:500;font-size:clamp(1.25rem,2vw,1.5rem);line-height:1.35;letter-spacing:-.015em;max-width:36rem}
+.directo{margin-top:1.5rem}
+.previa,.previa:last-of-type{border:0}.previa summary{padding:.5rem 1.75rem .5rem 0;font-size:.9375rem;width:max-content;max-width:100%}
+.previa summary::after{top:.85rem}.previa[open] summary::after{top:1.1rem}.previa p{padding:0}
+
+/* água pura e médias */
+.numero{font-weight:500;font-size:clamp(4.25rem,12vw,8.5rem);letter-spacing:-.06em;line-height:1;margin:1.5rem 0 .75rem -.05em;color:var(--agua)}
 .tres{display:grid;gap:2rem;margin-top:3rem}
 .tres p{margin-top:.5rem}
 
@@ -107,6 +128,8 @@ header .botao:hover{background:#fff;color:var(--tinta)}
 .gama{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2rem 1rem;margin-top:2.5rem}
 .gama img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:.5rem;background:var(--clara)}
 .gama h3{margin-top:.875rem}.gama p{font-size:.9375rem;line-height:1.5;color:var(--cinza);margin-top:.25rem}
+
+.bonus{margin-top:3.5rem;border-top:2px solid var(--tinta);padding-top:1.5rem}.bonus p{margin-top:.5rem;max-width:42rem}
 
 /* perguntas */
 #perguntas{background:var(--clara)}
@@ -149,20 +172,29 @@ footer details li a{padding-block:.5rem}footer details ul{display:block;padding-
 .texto h2{font-size:1.5rem;margin:2.5rem 0 .75rem;letter-spacing:-.01em}.texto h1{font-size:clamp(2rem,5vw,3.25rem)}
 .texto p,.texto ul{max-width:42rem;margin-top:.75rem}.texto ul{padding-left:1.25rem}
 
+@media(max-width:47.99rem){
+ #contas{padding-top:1rem}
+ .conta{gap:1.25rem;margin-top:1.5rem}.pergunta{gap:.5rem;max-width:none}
+ .idade{align-items:center}.idade legend{margin-bottom:.375rem}
+ .total{display:grid;grid-template-columns:auto 1fr;gap:0 1.25rem;align-items:center}
+ .litros{font-size:4.25rem;margin-bottom:0}
+ .total .beber{margin:0;grid-column:2;grid-row:1;line-height:1.3}.beber b{display:block}
+ .total p:nth-child(2){grid-column:1/-1;font-size:.9375rem;margin-top:.375rem}
+ .pedir{gap:.75rem}.pedir .botao{width:100%}.convite .botao,.resposta .botao{width:100%}
+ form .botao{padding-inline:.75rem}
+}
 @media(min-width:48rem){
  .gama{grid-template-columns:repeat(3,1fr);gap:3rem 1.5rem}
  .tres{grid-template-columns:repeat(3,1fr);gap:2.5rem}
- .dois{grid-template-columns:1fr 1fr;gap:4rem}
- .copos{grid-template-columns:repeat(10,1fr);max-width:none;gap:.75rem}
- .cinco li{grid-template-columns:14rem 1fr}
- .linhas>div{grid-template-columns:14rem 1fr 17rem}.linhas dd.texto{grid-column:2;grid-row:1}.linhas dd.valor{grid-column:3}
-}
+ .convite{grid-template-columns:1fr auto;align-items:center;gap:3rem}
+ .seis{grid-template-columns:repeat(3,1fr);gap:3rem 2.5rem}
+ .copos{grid-template-columns:repeat(var(--n,10),minmax(0,6rem));gap:.75rem}
+ }
 @media(min-width:62rem){
  .marca .completo{display:block;width:18.75rem;height:auto}.marca .simbolo{display:none}
  .marca b{display:none}.marca{gap:1.5rem}
- .conta{grid-template-columns:auto 1fr auto;align-items:end;gap:2rem 4rem}
- .pergunta{flex-direction:column;align-items:flex-start}
- .totais{padding-left:0}
+ .conta{grid-template-columns:20rem 1fr 18rem;align-items:end;gap:2rem 4rem}
+ .lado{grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
  .visita{grid-template-columns:3fr 2fr;gap:5rem;align-items:start}
  .pedido{grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
  #fixo{display:none}footer{padding-bottom:3rem}
